@@ -1,6 +1,6 @@
-# Data and code: optimal stopping in complex, changing environments
+# Data and code archive for article in prepared: People set near-optimal buying price thresholds when the price is likely to be good: a computational modeling analysis of optimal stopping in complex, changing environments
 
-Chin-Yen Chiang, Zachary Howard, and Simon Farrell
+Chin-Yen Chiang, Simon Farrell, and Zach Howard
 
 ## Run the analyses
 
