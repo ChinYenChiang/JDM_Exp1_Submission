@@ -1,0 +1,19 @@
+
+model{
+# Varying Value Model - VVM
+    for (Decision in 1:NDecisions){
+    # likelihood
+        response[Decision] ~ dbern(max(0.01, min(0.99, acceptProb[Decision])))
+
+    # Models
+        acceptProb[Decision] = 1/(1+exp(-VVM_beta*(VVMtau[Step[Decision]] - Price[Decision])))
+    }
+      
+    # Threshold(tau) Calculation 
+    for (posit in 1:(nSteps-1)){
+      VVMtau[posit] ~ dunif(PriceMin, PriceMax)
+    }
+
+    # Prior
+    VVM_beta ~ dnorm(0, 1/0.1^2)T(0,)
+}

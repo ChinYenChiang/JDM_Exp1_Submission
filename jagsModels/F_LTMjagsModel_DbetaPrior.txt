@@ -1,0 +1,24 @@
+
+model{
+# Fixed-then-Linear Threshold Model - F_LTM_dbeta
+    for (Decision in 1:NDecisions){
+    # likelihood
+        response[Decision] ~ dbern(max(0.01, min(0.99, acceptProb[Decision])))
+
+    # Models
+        acceptProb[Decision] = 1/(1+exp(-F_LTM_dbeta_beta*(F_LTM_dbeta_tau[Step[Decision]] - Price[Decision])))
+    }
+      
+    # Threshold(tau) Calculation 
+    for (Step in 1:(nSteps-1)){
+        F_LTM_dbeta_tau[Step] = F_LTM_dbeta_initialThreshold + step(Step - F_LTM_dbeta_CriticalStep)*(Step - F_LTM_dbeta_CriticalStep)*F_LTM_dbeta_slopeofThreshold
+    }
+
+    # Prior
+    F_LTM_dbeta_beta ~ dnorm(0, 1/0.1^2)T(0,)
+    F_LTM_dbeta_initialThreshold ~ dunif(PriceMin, PriceMax)
+    F_LTM_dbeta_slopeofThreshold ~ dnorm(0, 1/100^2)T(0,)
+    # F_LTM_dbeta_CriticalStep ~ dcat(c(0, rep(1, nSteps-2), 0))
+    F_LTM_dbeta_CriticalStep = 1 + (nSteps-2)*F_LTM_dbeta_period # Make critical step be "continuous".
+    F_LTM_dbeta_period ~ dbeta(1, 1)
+}

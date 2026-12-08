@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <title>Debriefing</title>
+
+    <!-- icon -->
+    <link
+      rel="shortcut icon"
+      href="assests/bookmarkIcon.ico"
+      type="image/x-icon"
+    />
+
+    <!-- CSS -->
+    <link rel="stylesheet" type="text/css" href="css/questionnaires.css" />
+
+    <!-- JATOS -->
+    <script src="jatos.js"></script>
+
+    <script>
+    function endExperiment(){
+      setTimeout(function(){
+        if (Object.keys(jatos.urlQueryParameters).length === 0) {
+          jatos.endStudy();
+        }else{
+          jatos.endStudyAjax(true, "REDIRECTED "+ jatos.urlQueryParameters.PROLIFIC_PID).done(() => {
+            window.location.href = 'https://app.prolific.com/submissions/complete?cc=C12K07MV'
+            // IMPORTANT: This is a redirect to Prolific for confirming experiment is finished. MAKE SURE TO CHANGE THIS TO YOUR OWN URL
+            // This url is for jerry-optimal-stopping-1 - Jerry 20250115
+          });
+        }
+      }, 1000);
+    }
+    </script>
+
+  </head>
+
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiment Debrief</title>
+</head>
+<body id="body">
+    <div id="debrief">
+        <h1 style="text-align: center;">Debriefing</h1>
+        <p><b>Important: Please make sure to press the button below to complete the study and record your participation!</b></p>
+        <p>You have reached the end of the experiment. Thank you for taking part in our study. Before you finish, we would like to give you the chance to learn a bit about the aims of our study.</p>
+
+        <!-- SF 2025-01-16 As per some of the comments below, I think it will be useful to think about your thesis (as now currently formulated), as looking at dynamic and uncertain environments. The original plan was to look just at uncertainty, but I think this first experiment is more focussed on changing environments. There is some uncertainty in there, but is it any different from the uncertainty present in most other experiments, given that you fully describe the distributions to people? -->
+        <p>This project is looking at how people adapt to changes in dynamic environments during decision-making. We are interested in how people make decisions in a sequence of irreversible accept-or-search choices to minimize cost or maximize reward, such as when booking a flight ticket. In this experiment, participants completed the task in different environments having different patterns of ticket prices, and where the prices fluctuated over time. 
+        <!-- SF 2025-01-16 suggest removing this next sentence, as it doesn't help understand what we did and why -->
+        <!-- JC 2025-01-16 done! -->
+        </p>
+
+        <p>We are investigating how people decide when to stop searching. Previous research on optimal stopping has proposed that people may various strategies to solve this class of problems, including setting a critical time point to strike (e.g., keep searching until encountering a critical time point), an internal price threshold for booking, and a hybrid strategy that sets price thresholds depending on time. That previous work has looked only at relatively simple problems; we are interested in the strategies people use in the oscillating pattern of prices you experienced in the experiment.</p>
+
+        <p>If you have any questions about this study and the science behind it, please email either the student researcher Chin-Yen Chiang via email <a href="mailto:chin-yen.chiang@research.uwa.edu.au">chin-yen.chiang@research.uwa.edu.au</a>, or the Chief Investigator Simon Farrell via email <a href="mailto:simon.farrell@uwa.edu.au">simon.farrell@uwa.edu.au</a>.</p>
+
+        <p>We acknowledge the following people for the use of images in this study:</p> 
+        <p><a href="https://www.flaticon.com/free-animated-icons/spaceship" title="spaceship animated icons">Spaceship animated icons created by Freepik - Flaticon</a></p>
+        <p><a href="https://www.flaticon.com/free-animated-icons/piggy-bank" title="piggy bank animated icons">Piggy bank animated icons created by Freepik - Flaticon</a></p>
+        <p><a href="https://www.flaticon.com/free-animated-icons/hourglass" title="hourglass animated icons">Hourglass animated icons created by Freepik - Flaticon</a></p>
+
+        <p>This project was developed on Whadjuk Noongar Boodja. We acknowledge the Whadjuk Noongar people as the first innovators on this land, and pay our respects to Elders past, present, and emerging.</p>
+
+        <p><b>Please press the button below to complete the study and return to Prolific Academic.</b> We will pay your reimbursement to you in the next few days.</p>
+
+        <button type="button" id="start" onclick="jatos.onLoad(endExperiment())">Complete Study</button>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+"SourceModel","Recover_LTM","Recover_F-LTM","Recover_FGM","Recover_ITM","Recover_Contaminant","SourceModelTotal"
+"Source_LTM",179,101,15,3,2,300
+"Source_FixedLinear",72,176,33,12,7,300
+"Source_FutureGist",1,3,291,1,4,300
+"Source_IndependentThreshold",33,22,0,237,8,300
+"Source_Contaminant",2,26,3,1,268,300

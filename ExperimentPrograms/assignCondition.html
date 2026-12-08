@@ -1,0 +1,89 @@
+<!doctype html>
+<html>
+
+<head>
+	<script src="jatos.js"></script>
+</head>
+
+<body>
+	<p></p>
+</body>
+
+<script>
+	jatos.onLoad(function () {
+		console.log("Assigning condition intialization");
+        // Check if "progress" is undefined and set it to null if it is
+        if (!jatos.batchSession.defined("/progress")) {
+            jatos.batchSession.add("/progress", {"initialized": true})
+                .then(() => console.log("Progress initialized"))
+                .catch(err => console.error("Failed to initialize progress", err));
+        }
+		// if (!jatos.batchSession.defined("/currCondition")) {
+		// 	jatos.batchSession.set("currCondition", "increasTrough")
+		// 		.then(() => {
+		// 			jatos.studySessionData.condition = "increasTrough"
+		// 			jatos.startNextComponent()
+		// 		})
+		// 		.catch(() => console.log("Batch Session synchronization failed"));
+		// }
+
+		var SsId = jatos.studyResultId;
+		console.log("Study Result ID: " + SsId);
+		console.log ("Remainder:" + SsId % 4);
+		if (SsId % 4 == 0) {
+			jatos.studySessionData.condition = "increasTrough";
+			jatos.batchSession.set("currCondition", "increasTrough");
+		} else if (SsId % 4 == 1) {
+			jatos.studySessionData.condition = "decreasTrough";
+			jatos.batchSession.set("currCondition", "decreasTrough");
+		} else if (SsId % 4 == 2) {
+			jatos.studySessionData.condition = "decreasTrough";
+			jatos.batchSession.set("currCondition", "decreasTrough");
+		} else if (SsId % 4 == 3) {
+			jatos.studySessionData.condition = "increasTrough";
+			jatos.batchSession.set("currCondition", "increasTrough");
+		} else {
+			jatos.studySessionData.condition = Math.random() < 0.5 ? "increasTrough" : "decreasTrough";
+			console.log("Study Result ID not recognized. Assigning " + jatos.studySessionData.condition);
+			jatos.batchSession.set("currCondition", jatos.studySessionData.condition);
+		}
+		jatos.startNextComponent();
+		// setTimeout(() => {
+        //     jatos.startNextComponent();
+        // }, 10000);
+		
+
+
+		// if (!jatos.batchSession.defined("/currCondition")) {
+		// 	jatos.batchSession.set("currCondition", "increasTrough")
+		// 		.then(() => {
+		// 			jatos.studySessionData.condition = "increasTrough"
+		// 			jatos.startNextComponent()
+		// 		})
+		// 		.catch(() => console.log("Batch Session synchronization failed"));
+		// } else {
+		// 	var prevCondition = jatos.batchSession.get("currCondition");
+		// 	console.log("Previous condition: " + prevCondition);
+		// 	var currCondition;
+		// 	//["deadline", "rate", "value", "distance"]
+		// 	// Get a random condition
+		// 	if (prevCondition=="increasTrough") {
+		// 		currCondition = "decreasTrough"
+		// 	} else if (prevCondition=="decreasTrough"){
+		// 		currCondition = "increasTrough"
+		// 	} else {
+		// 		currCondition = "increasTrough";
+		// 		console.log("Previous condtion not recognized. Assigning increasTrough")
+		// 	}
+		// 	jatos.studySessionData.condition = currCondition;
+		// 	// currCondition in batch session data will be set in the end of the experiment, see thank_you_page in opt-stop.js
+		// 	jatos.batchSession.set("currCondition", currCondition)
+		// 		.then(() => {
+		// 			jatos.startNextComponent()
+		// 		})
+		// 		.catch(() => console.log("Batch Session synchronization failed"));
+		// }
+	});
+</script>
+
+</html>

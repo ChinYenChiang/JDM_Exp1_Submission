@@ -1,0 +1,16 @@
+
+model{
+# Contaminant Model
+    for (Decision in 1:NDecisions){
+    # likelihood
+        response[Decision] ~ dbern(max(0.01, min(0.99, acceptProb[Decision])))
+
+    # Models
+        acceptProb[Decision] = ContaminantTau
+    }
+      
+    # Threshold(tau) Calculation 
+
+    # Prior
+    ContaminantTau ~ dbeta(4, 1)
+}

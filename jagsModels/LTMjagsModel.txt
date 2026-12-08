@@ -1,0 +1,21 @@
+
+model{
+# Linear Threshold Model - LTM
+    for (Decision in 1:NDecisions){
+    # likelihood
+        response[Decision] ~ dbern(max(0.01, min(0.99, acceptProb[Decision])))
+
+    # Models
+        acceptProb[Decision] = 1/(1+exp(-LTM_beta*(LTMtau[Step[Decision]] - Price[Decision])))
+    }
+      
+    # Threshold(tau) Calculation 
+    for (Step in 1:(nSteps-1)){
+        LTMtau[Step] = LTM_initialThreshold + LTM_slopeofThreshold*(Step-1)
+    }
+
+    # Prior
+    LTM_beta ~ dnorm(0, 1/0.1^2)T(0,)
+    LTM_initialThreshold ~ dunif(PriceMin, PriceMax)
+    LTM_slopeofThreshold ~ dnorm(0, 1/100^2)T(0,)
+}

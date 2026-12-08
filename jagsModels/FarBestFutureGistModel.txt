@@ -1,0 +1,17 @@
+
+model{
+# Future Gist Model: Why ignoring people know the distributions in the future?
+    for (Decision in 1:NDecisions){
+    # likelihood
+        response[Decision] ~ dbern(max(0.01, min(0.99, acceptProb[Decision])))
+    # Models
+        Far_FGMtau[Decision] = MaxBestFutureDistDistance[Decision]*Far_FGM_slope + BestFutureDistEV[Decision]
+
+        acceptProb[Decision] = 1/(1+exp(-Far_FGM_beta*(Far_FGMtau[Decision] - Price[Decision])))
+    }
+
+    # Prior
+    Far_FGM_beta ~ dnorm(0, 1/0.1^2)T(0,)
+    Far_FGM_slope ~ dnorm(0, 1/100^2)T(,0)
+}
+

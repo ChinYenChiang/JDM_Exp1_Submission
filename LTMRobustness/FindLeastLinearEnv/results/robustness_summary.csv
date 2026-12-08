@@ -1,0 +1,2 @@
+"N_environments","median_R_squared","n_undefined_R_squared","median_cost_gap_percent","median_efficiency_percent_finite_only","n_nonfinite_efficiencies","median_near_optimal_percent","median_near_best_LTM_percent"
+50000,0.693103744534961,105,0.314816588110681,86.6440297109451,1240,4.42,6.1

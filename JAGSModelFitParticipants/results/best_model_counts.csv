@@ -1,0 +1,11 @@
+"Condition","Model","N","Percent"
+"decreasTrough","Contaminant",1,1.66666666666667
+"increasTrough","Contaminant",1,1.66666666666667
+"decreasTrough","Fixed-Linear DBeta",15,25
+"increasTrough","Fixed-Linear DBeta",21,35
+"decreasTrough","Future Gist",10,16.6666666666667
+"increasTrough","Future Gist",12,20
+"decreasTrough","Independent Thres",6,10
+"increasTrough","Independent Thres",6,10
+"decreasTrough","Linear",28,46.6666666666667
+"increasTrough","Linear",20,33.3333333333333
