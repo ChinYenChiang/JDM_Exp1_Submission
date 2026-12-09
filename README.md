@@ -1,4 +1,4 @@
-# Data and code archive for article in prepared: People set near-optimal buying price thresholds when the price is likely to be good: a computational modeling analysis of optimal stopping in complex, changing environments
+# Data and code for: People set near-optimal buying price thresholds when the price is likely to be good: a computational modeling analysis of optimal stopping in complex, changing environments
 
 Chin-Yen Chiang, Simon Farrell, and Zach Howard
 
@@ -8,20 +8,18 @@ Use R 4.4.2 or a compatible version. Install the packages used by the default an
 
 ```r
 install.packages(c("jsonlite", "dplyr", "tidyr", "data.table", "ggplot2",
-                   "patchwork", "ggpubr", "gridExtra", "coda", "scales", "truncnorm"))
+                   "patchwork", "ggpubr", "gridExtra", "coda", "scales", "truncnorm", "doParallel", "foreach", "bridgesampling"))
 ```
 
 Set the working directory to `JDM_Exp1_Submission`, start a fresh R session, and run `source("reproduce.R")`, or run `Rscript reproduce.R` from that directory. Scripts write tables and figures to the locations below and replace existing outputs. There are no command-line options or separate optional launcher.
 
-`reproduce.R` sources the necessary scripts in dependency order. It repeats deterministic analyses and simulations with recorded seeds: the 10,000-agent random baseline, recovery-data generation, and the 50,000-environment robustness simulation all use `set.seed(42)`. 
+`reproduce.R` sources the necessary scripts in dependency order. The model recovery posterior sample file is approximately 27 GB datasets. Reproducing may require considerable time, RAM, and disk space.
 
-<!-- Figure 2 (i.e., the experiment trial demonstration plot) is a retained task screenshot rather than an analysis-generated figure. -->
+The empirical and recovery JAGS fits have no recorded random seeds, and their bridge-sampling programs have no fixed random seeds. Theses programs' `source()` calls are retained but commented out, with reasons and the saved inputs used instead. Re-running these estimates can change posterior samples, marginal likelihoods, model selection, and derived summaries. The posterior sample files required for `reproduce.R` are available in [a separate Zenodo archive](<https://doi.org/10.5281/zenodo.24970786>).
 
-The empirical and recovery JAGS fits have no recorded random seeds, and their bridge-sampling programs have no fixed random seeds. Therefore, theses programs' `source()` calls are retained but commented out, with reasons and the saved inputs used instead. Re-running these estimates can change posterior samples, marginal likelihoods, model selection, and derived summaries. The stimulus (i.e., prices in experiment) generator is not run automatically, as the current archive includes the price sequences actually used in the experiment. Simulations with fixed random seeds are rerun using the supplied data. These include the model recovery simulation, which uses the saved posterior samples from models fitted to participants’ data. Reproducing these simulations requires the same code, input data, and compatible software.
+The stimulus (i.e., prices in experiment) generator is not run automatically, as the current archive includes the price sequences actually used in the experiment. Simulations with fixed random seeds are rerun using the supplied data, including the model recovery simulation. This repository also contains a copy of the experiment code, adapted for use in this archive. The original experiment code is available in [a separate GitHub repository](<https://github.com/ChinYenChiang/Optimal-stopping-Exp-1>).
 
 To run a commented estimation step, uncomment its call and run the subsequent stages in order. This additionally requires JAGS and the R packages `rjags`, `doParallel`, `foreach`, `bridgesampling`, `benchmarkme`, and `pryr`. Estimation may require considerable time, RAM, and disk space.
-
-**Current recovery status (8 December 2026):** the author is rerunning the recovery fits. The downstream recovery calls expect the completed `ModelRecovery/results/SuperBigPosteriorSample_20261208_FullRun.csv` and `LogMarginalLikelihood_AllModels_FakeData_2026-12-08.csv`. These files must be complete before running the recovery section. Missing results cause the corresponding `source()` call to stop; the entry point does not silently skip that analysis. The revised recovery pipeline has not yet been verified end to end.
 
 ## Folders and scripts
 
@@ -29,18 +27,19 @@ All paths below are relative to this folder. Shared helper functions are sourced
 
 | Folder | Contents and script functions |
 |---|---|
-| `jatos_results_data/` | Raw data for the 120 participants we recruited from Prolific, an online experiment platform, which was exported from our JATOS Server. |
+| `jatos_results_data/` | Raw data for the 120 participants recruited through Prolific, exported from our JATOS Server. |
 | `ExpDataCleaning/` | `DataCleaning.r` converts the raw exports into participant trial records in `jsonData/`; `SsDataCleaner.r` expands them into the decision table and adds optimal policy agents and predictors in `results/CleanedData/`. |
-| `DemographicData/` | De-identified age, sex, and country-of-residence observations. The original data exported from Prolific is stored in private github repo. The `Time taken` column was taken out to avoid potential linkage between participants' demographic data exported from Prolific and experiment raw data exported from JATOS|
+| `DemographicData/` | De-identified age, sex, and country-of-residence observations. The original data exported from Prolific is stored in a private space. The `Time taken` column was taken out to avoid potential linkage between participants' demographic data exported from Prolific and experiment raw data exported from JATOS|
 | `DemographicSummary/` | `Demographics.r` writes demographic summaries to `tables/`. |
 | `EmpiricalAnalysis/` | `empirical price summary.r` summarizes purchase prices; `mean purchase price plot.r` sources that summary and regenerates the seeded random baseline and Figure 3; `stopping probability plot.r` produces Figures 4-5 and their plotting tables. Outputs: `results/` and `results/Figures/`. |
 | `JAGSModelFitParticipants/` | `JAGS_Model_Run.r` fits the participant models; `ConvergenceCheck.r` summarizes stored posterior samples; `logMarginalLikelihood_Run.r` estimates model evidence; `BayesFactorAnalysis.r` compares models; `MarginalLikelihood_Threshold_Plots_Creator.r` reconstructs thresholds and predictions for Figures 7-10. `log_posterior_functions.r` supplies the bridge-sampling densities. Outputs and retained estimates: `results/`; figures: `results/Figures/`. |
 | `ModelRecovery/` | `modelRecovery_fakeDataGenerator.r` generates decisions and parameters in `SimData/`; `modelRecovery_JAGS_Model_Run.r` fits them; `modelRecovery_ConvergenceCheck.r` summarizes the fits; `modelRecovery_dataPrep_BeforeRunLogMarginalLikelihood.r` prepares per-agent bridge inputs; `modelRecovery_logMarginalLikelihood_Run.r` estimates evidence; `modelRecovery_BayesFactorAnalysis.r` exports confusion tables. Estimation outputs: `results/`. |
-| `LTMRobustness/FindLeastLinearEnv/` | `SimulationToFindLeastLinearEnv.r` generates and evaluates 50,000 environments; `RobustnessPlots.r` produces Figure 11 and summary tables. `Cost_Efficiency_Function/` supplies threshold, expected-cost, optimization, and grid calculations. This folder currently stores `SimData.csv`, numerical exports, and figures alongside the scripts. |
+| `LTMRobustness/FindLeastLinearEnv/` | `SimulationToFindLeastLinearEnv.r` generates and evaluates 50,000 environments; `RobustnessPlots.r` produces Figure 11 and summary tables. `Cost_Efficiency_Function/` supplies threshold, expected-cost, optimization, and grid calculations.  |
+| `LTMRobustness/FindLeastLinearEnv/SimData/` | This folder stores `SimData.csv`.|
+|`LTMRobustness/FindLeastLinearEnv/results/`| This folder stores numerical exports and figures.|
 | `ExperimentPrograms/` | Task instructions, fixed price sequences, assets, and experiment materials. `trialGeneration/pricePatternViolinPlot.R` regenerates Figure 1 and its highlighted task variants here; `stoppingTrials_sineWave.R` is the unseeded price generator; `sineWaveFunctions.R` defines the experimental distributions. |
 | `jagsModels/` | The five fitted model definitions. |
 | `vendor/` | The required optimal-stopping function from `OptimalStoppingAnalyseR`. |
-| `ManuscriptFigures/` | Retained manuscript images; generated outputs are written to the analysis folders above. |
 
 ## Experiment Programs
 
@@ -138,11 +137,11 @@ Parameter names retain their original code labels: `VVM` denotes ITM; `Far_FGM` 
 
 In `results/`, `SuperBigPosteriorSample_20261208_FullRun.csv`, `fakeData_ParamConvergenceSummary.csv`, and `LogMarginalLikelihood_AllModels_FakeData_2026-12-08.csv` use the posterior, diagnostic, and evidence schemas above, with simulated-agent IDs. `jagsDataList/JagsData_SsId_<id>.rds` stores each agent's likelihood inputs (`response` as 1 = buy/0 = continue, `Price`, `Step`, `nSteps`, `NDecisions`, `PriceMin`, `PriceMax`, `BestFutureDistEV`, `MaxBestFutureDistDistance`); `EachSsPosteriorSampleStorage/PostParam_SsId_<id>.rds` stores that agent's posterior rows for bridge sampling.
 
-`ConfusionMatrix_SourceModel_BestModel_{EarlyBigSale,LateBigSale}_20261208.csv` has one generating model per row (`SourceModel`). `Recover_LTM`, `Recover_F-LTM`, `Recover_FGM`, `Recover_ITM`, and `Recover_Contaminant` contain agent counts, not proportions; `SourceModelTotal` is their row sum. These outputs are pending the current recovery rerun.
+`ConfusionMatrix_SourceModel_BestModel_{EarlyBigSale,LateBigSale}_20261208.csv` has one generating model per row (`SourceModel`). `Recover_LTM`, `Recover_F-LTM`, `Recover_FGM`, `Recover_ITM`, and `Recover_Contaminant` contain agent counts, not proportions; `SourceModelTotal` is their row sum. 
 
 ### LTMRobustness/FindLeastLinearEnv/
 
-`SimData.csv` in the `SimData` folder has one simulated environment per row; no explicit environment-ID column is stored. Its columns are:
+`LTMRobustness/FindLeastLinearEnv/SimData/SimData.csv` has one simulated environment per row; no explicit environment-ID column is stored. Its columns are:
 
 | Column(s) | Meaning |
 |---|---|
@@ -156,4 +155,4 @@ In `results/`, `SuperBigPosteriorSample_20261208_FullRun.csv`, `fakeData_ParamCo
 
 <!-- `figure11a_threshold_curves.csv` contains plotted example curves: `Position` is week, `R_squared` is the curve label, `Mu`/`SD` define its environment, `PearsonR` is its threshold-week correlation, and `optimalThreshold` is its threshold. A curve label plus `Position` identifies a plotted point. -->
 
-`robustness_summary.csv` has one summary row: `N_environments`; `median_R_squared` and `n_undefined_R_squared`; `median_cost_gap_percent`; `median_efficiency_percent_finite_only` and `n_nonfinite_efficiencies`; `median_near_optimal_percent`; and `median_near_best_LTM_percent`. Undefined R-squared values are excluded from its median; non-finite efficiencies are excluded from the efficiency median. Fields ending `_percent` in this summary are percentage (i.e.,multiplied by 100).
+`robustness_summary.csv` has one summary row: `N_environments`; `median_R_squared` and `n_undefined_R_squared`; `median_cost_gap_percent`; `median_efficiency_percent_finite_only` and `n_nonfinite_efficiencies`; `median_near_optimal_percent`; and `median_near_best_LTM_percent`. Undefined R-squared values are excluded from its median; non-finite efficiencies are excluded from the efficiency median. Fields ending `_percent` in this summary are expressed as percentages (i.e.,multiplied by 100).
